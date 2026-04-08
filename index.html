@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackline Co. — Content Calendar</title>
+<style>
+:root{--gold:#b8922a;--text:#1a1a1a;--muted:#555555;--faint:#888888;--bg:#f5f5f3;--sb:#ffffff;--card:#ffffff;--block:#f0f0ee;--border:#e0e0dc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
+#sb{width:200px;min-width:200px;background:var(--sb);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
+.sb-logo{padding:18px 16px 14px;border-bottom:1px solid var(--border);background:#1a1a1a}
+.sb-logo-t{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffffff}
+.sb-logo-s{font-size:9px;color:var(--gold);letter-spacing:.08em;margin-top:3px}
+.sb-sec{padding:10px 16px 4px;font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+.sb-btn{display:block;width:100%;text-align:left;background:transparent;border:none;border-left:3px solid transparent;padding:9px 16px;font-size:11px;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .15s}
+.sb-btn:hover{color:var(--text);background:var(--block)}
+.sb-btn.active{background:var(--block);border-left-color:var(--gold);color:var(--text);font-weight:600}
+#main{flex:1;overflow-y:auto;padding:28px 32px}
+.view{display:none}.view.active{display:block}
+.sh{border-bottom:2px solid var(--border);padding-bottom:14px;margin-bottom:22px}
+.sh-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:5px}
+.sh-title{font-size:22px;font-weight:700;color:var(--text);margin-bottom:5px}
+.sh-sub{font-size:13px;color:var(--muted);line-height:1.6}
+.blk{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:13px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.blk.acc{border-left:4px solid var(--gold)}
+.blk.wrn{background:#fffbf0;border:1px solid #e8d880;border-left:4px solid var(--gold)}
+.blk-t{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:10px}
+.blk p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:8px}
+.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);gap:10px}
+.row:last-child{border-bottom:none}
+.rl{font-size:13px;color:var(--muted);flex:1}
+.rv{font-size:13px;color:var(--text);text-align:right;font-weight:500}
+.week-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.day-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.week-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:5px 12px;border-radius:20px;cursor:pointer;font-family:inherit;transition:all .15s}
+.week-btn:hover{border-color:var(--gold);color:var(--gold)}
+.week-btn.active{border-color:var(--gold);color:var(--gold);font-weight:600;background:#fff8ee}
+.day-btn{background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:5px 10px;border-radius:20px;cursor:pointer;font-family:inherit;transition:all .15s}
+.day-btn.active{background:var(--gold);border-color:var(--gold);color:#ffffff;font-weight:600}
+.pt{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.pt-hd{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:10px;font-weight:600}
+.pt-grid{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pt-item{flex:1;min-width:110px;background:var(--block);border-radius:6px;padding:9px 12px;border:1px solid var(--border)}
+.pt-pl{font-size:9px;color:var(--gold);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.pt-tm{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.pt-nt{font-size:10px;color:var(--muted);line-height:1.5}
+.pt-rule{font-size:11px;color:var(--muted);line-height:1.6;border-top:1px solid var(--border);padding-top:9px}
+.fmt{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,0.05)}
+.fmt-hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:600;padding:2px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.06em}
+.b-reel{background:#e8e8ff;color:#4444cc;border:1px solid #c0c0ee}
+.b-story{background:#e8f5e8;color:#2a7a2a;border:1px solid #b0d8b0}
+.b-post{background:#ffe8e8;color:#cc4444;border:1px solid #eebbbb}
+.fmt-plat{font-size:12px;color:var(--muted);font-weight:500}
+.fmt-dur{font-size:11px;color:var(--faint);margin-left:auto}
+.fmt-sec{margin-bottom:11px}
+.fmt-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:4px;font-weight:600}
+.fmt-val{font-size:13px;color:var(--muted);line-height:1.7}
+.overlay{background:#1a1a1a;border-radius:5px;padding:10px 14px;font-size:13px;color:#e8e4de;line-height:1.8;font-style:italic;white-space:pre-line}
+.tip{background:#fff8ee;border:1px solid #e8d880;border-left:3px solid var(--gold);border-radius:5px;padding:8px 12px;font-size:12px;color:#8a6a10;line-height:1.6}
+.nav-btns{display:flex;justify-content:space-between;margin-top:20px;margin-bottom:40px}
+.btn-prev{background:var(--card);border:1px solid var(--border);color:var(--muted);font-size:12px;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:inherit}
+.btn-next{background:var(--gold);border:none;color:#ffffff;font-size:12px;font-weight:600;padding:8px 16px;border-radius:6px;cursor:pointer;font-family:inherit}
+.step{display:flex;gap:14px;margin-bottom:16px}
+.step-dot{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.step-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:5px}
+.step-desc{font-size:13px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<div id="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-t">BLACKLINE CO.</div>
+    <div class="sb-logo-s">CONTENT CALENDAR · 2026</div>
+  </div>
+  <div class="sb-sec">Calendar</div>
+  <button class="sb-btn active" onclick="showView('cal',this)">30-Day Calendar</button>
+  <div class="sb-sec">Reference</div>
+  <button class="sb-btn" onclick="showView('daily',this)">Daily System</button>
+  <button class="sb-btn" onclick="showView('edit',this)">CapCut Editing Guide</button>
+  <button class="sb-btn" onclick="showView('times',this)">Post Times</button>
+</div>
+
+<div id="main">
+
+<div class="view active" id="v-cal">
+  <div class="sh"><div class="sh-lbl">Blackline Co.</div><div class="sh-title">30-Day Content Calendar</div><div class="sh-sub">@blacklineco.official — Instagram + TikTok. Weekdays 6–8 PM. Weekends 9–11 AM. Never 12–3 PM.</div></div>
+  <div class="week-nav" id="weekNav"></div>
+  <div class="day-nav" id="dayNav"></div>
+  <div id="dayContent"></div>
+</div>
+
+<div class="view" id="v-daily">
+  <div class="sh"><div class="sh-lbl">Blackline Co.</div><div class="sh-title">Daily System</div><div class="sh-sub">Do this every single day. Total time: 30–45 minutes.</div></div>
+  <div class="blk acc">
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">Before gym</span><span class="rv">Open calendar. Know what you're filming today.</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">At the gym</span><span class="rv">Film tight close-up clips first. 3–4 clips is all you need.</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">After gym</span><span class="rv">Review clips. Keep best 1–2. Delete the rest.</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">After dinner</span><span class="rv">Edit in CapCut (10–15 min). Add text, trim, export.</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">6–8 PM</span><span class="rv">TikTok first. Instagram Reels within 30 min. Stories after.</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">30 min later</span><span class="rv">Reply to every comment and DM. Then comment on 10–15 niche accounts.</span></div>
+  </div>
+  <div class="blk wrn"><p style="font-size:14px;font-weight:600;color:#8a6a10;font-style:italic">"You don't need it to be perfect. You need it to be posted. Every single day."</p></div>
+</div>
+
+<div class="view" id="v-edit">
+  <div class="sh"><div class="sh-lbl">Blackline Co.</div><div class="sh-title">CapCut Editing Guide</div><div class="sh-sub">iPhone. Follow these steps every time until it's automatic.</div></div>
+  <div class="blk">
+    <div class="step"><div class="step-dot">1</div><div><div class="step-title">Import your clips</div><div class="step-desc">Open CapCut → New Project → import your 3–4 tight clips. Trim dead start and end of each.</div></div></div>
+    <div class="step"><div class="step-dot">2</div><div><div class="step-title">String them together</div><div class="step-desc">Place clips back to back with straight cuts — no transitions. Each clip 2–3 seconds. Total 10–15 seconds.</div></div></div>
+    <div class="step"><div class="step-dot">3</div><div><div class="step-title">Add text overlay</div><div class="step-desc">Tap Text → Add text. Font: Anton. Color: White. Size: Large enough to read on a small phone screen.</div></div></div>
+    <div class="step"><div class="step-dot">4</div><div><div class="step-title">Animate the text</div><div class="step-desc">Tap text → Animation → In: Fade In. Duration: 0.3–0.5 seconds.</div></div></div>
+    <div class="step"><div class="step-dot">5</div><div><div class="step-title">Multi-text reveals</div><div class="step-desc">Duplicate text layer, change words, stagger start times. Line 1 at 0s, line 2 at 5–6s.</div></div></div>
+    <div class="step"><div class="step-dot">6</div><div><div class="step-title">Music (optional)</div><div class="step-desc">Audio → Sounds → search 'dark cinematic'. Volume: 15–25% max. Or leave silent — ambient gym sound works great.</div></div></div>
+    <div class="step"><div class="step-dot">7</div><div><div class="step-title">Export</div><div class="step-desc">Tap Export → 1080p → 30fps. Save to phone. Done.</div></div></div>
+  </div>
+  <div class="blk acc"><div class="blk-t">Time Budget</div>
+    <div class="row"><span class="rl">Week 1–2</span><span class="rv">15–20 min per post — you're learning</span></div>
+    <div class="row"><span class="rl">Week 3–4</span><span class="rv">Down to 10–12 min</span></div>
+    <div class="row"><span class="rl">Month 2+</span><span class="rv">8–10 min is your standard</span></div>
+  </div>
+</div>
+
+<div class="view" id="v-times">
+  <div class="sh"><div class="sh-lbl">Blackline Co.</div><div class="sh-title">Post Times</div><div class="sh-sub">When to post for maximum reach on both platforms.</div></div>
+  <div class="blk acc">
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">TikTok</span><span class="rv">6:00–7:00 PM weekdays — always post here first</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">Instagram Reels</span><span class="rv">6:00–8:00 PM weekdays — within 30 min of TikTok</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">Instagram Stories</span><span class="rv">8:00–9:00 PM — after Reel is live</span></div>
+    <div class="row"><span class="rl" style="color:var(--gold);font-weight:600">Weekends</span><span class="rv">9:00–11:00 AM — people scroll in the morning</span></div>
+    <div class="row"><span class="rl">Never post</span><span class="rv">12:00–3:00 PM any day</span></div>
+  </div>
+  <div class="blk"><div class="blk-t">Why TikTok First</div><p>TikTok pushes your content to strangers regardless of follower count. Always seed TikTok first, then carry the momentum to Instagram within 30 minutes.</p></div>
+  <div class="blk"><div class="blk-t">Comment Strategy — Do This After Every Post</div><p>Spend 20–30 minutes after posting leaving sharp, genuine comments on accounts in your niche from @blacklineco.official. Examples: "Discipline is the separator." / "Most people won't do this consistently." Never generic.</p></div>
+</div>
+
+</div>
+
+<script>
+const WEEKS=[
+  {week:1,theme:'Establish the Standard',goal:'Build the habit. Film tight. No face needed. Post every day — reps matter more than perfection.',days:[
+    {day:1,title:'Above the Line — Launch Post',pillar:'Standards',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'10–15 sec',what:'Go tight — no face needed. Film 3–4 close-up clips: lacing up your shoes, hands gripping the bar, a weight being set down, pull up bar from below. Cinematic, not a wide gym entrance shot.',overlay:'Most people drop below their standard daily.\n\nAbove the line — or you\'re not.',caption:'Blackline Co. | Above the Line — or You\'re Not. #discipline #standards #blacklineco',how:'CapCut: import your 3–4 tight clips. Trim each to 2–3 sec. Straight cuts — no transitions. Add white Anton font text center-screen. Fade In animation. Dark cinematic music at 20–25%. Export 1080p. TikTok first, then Instagram Reels.',time:'Film: 10 min at gym. Edit: 15 min. Post: 5 min.',tip:'Tight close-up shots look more cinematic and premium than wide shots. No face, no crowd issues. This is the Blackline aesthetic from day one.'},
+      {type:'Story',platform:'Instagram',duration:'Static',what:"Post on your Blackline story: black background, white text. 'Day 1. Above the line — or you're not.'",overlay:"Day 1. Above the line — or you're not.",caption:'',how:"Instagram story. Create mode. Black background. Anton or Strong font. White text.",time:'3 min.',tip:'Stories keep your existing followers engaged daily.'},
+    ]},
+    {day:2,title:"Discipline Isn't Loud",pillar:'Lifestyle',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'10–15 sec',what:'Morning or evening clip: coffee being poured, lacing up shoes, packing gym bag. Tight shots only — no wide angles.',overlay:"Discipline isn't loud.\n\nIt just shows up.",caption:'The standard is quiet. #blacklineco #discipline #lifestyle',how:'Film tight near a window. Trim to 12 sec in CapCut. Add text at 1-sec mark. White Anton font. Dark cinematic music.',time:'Film: 3 min. Edit: 10 min. Post: 5 min.',tip:'Lifestyle content like this connects with both men and women.'},
+      {type:'Story',platform:'Instagram',duration:'Poll',what:"Poll: 'What's harder for you?' A: Showing up on bad days. B: Staying consistent when nothing's happening.",overlay:'',caption:'',how:'Instagram Story → Poll sticker. Respond to everyone who votes.',time:'2 min.',tip:'Polls get replies and DMs.'},
+    ]},
+    {day:3,title:"You Don't Need Motivation",pillar:'Standards',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Gym clips — tight only. Hands chalking up, gripping the bar, weight plates loading, shoes on the platform.',overlay:"You don't need motivation.\n\nYou need a standard.\n\nHold it.",caption:"Motivation fades. Standards don't. #blacklineco",how:'3–4 tight clips. 3 text cards fading in one at a time (Fade In animation). Each card every 5–6 seconds.',time:'Film: 5 min. Edit: 12 min. Post: 5 min.',tip:'Multi-text reveals perform well — viewer has a reason to keep watching.'},
+    ]},
+    {day:4,title:"No One's Coming to Fix It",pillar:'Reality Check',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'10–15 sec',what:'Walking clip — shot from behind or low angle. Feet hitting pavement, shadow on the ground.',overlay:"No one's coming to fix your life.\n\nThat's actually good news.",caption:'The work is yours. #blacklineco #standards #mindset',how:'Film from behind or prop phone low. First line fades at 2 sec, second at 5 sec.',time:'Film: 3 min. Edit: 8 min. Post: 5 min.',tip:'Walking clips from behind feel raw and real.'},
+      {type:'Story',platform:'Instagram',duration:'Question',what:"Text story: 'What standard are you holding today?' with question box.",overlay:'What standard are you holding today?',caption:'',how:'Instagram Story → Question sticker. Reply to everyone.',time:'2 min.',tip:'Repost best answers anonymously.'},
+    ]},
+    {day:5,title:'Stay Above the Line',pillar:'Standards',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'10–15 sec',what:"Post-workout tight shots. Hands dropping weights, shoes walking out, close-up of sweat on hands or forearms.",overlay:'Stay above the line.\n\nEvery day.',caption:"Not every day is peak. But every day you show up is above the line. #blacklineco",how:"3 tight clips, straight cuts. Two-line text, white Anton, centered.",time:'Film: 2 min. Edit: 7 min. Post: 5 min.',tip:'Post-workout content performs well — people can feel the effort.'},
+    ]},
+    {day:6,title:'Consistency Over Intensity',pillar:'Lifestyle',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Rest day — tight lifestyle shots. Close-up of coffee cup, hands on a journal, stretching, meal prep.',overlay:'Consistency is more powerful\nthan intensity.\n\nEvery single time.',caption:"You don't have to go hard every day. You just can't quit. #blacklineco",how:'3–4 tight clips, straight cuts. Text on last clip.',time:'Film: 5 min. Edit: 10 min. Post: 5 min.',tip:'Rest day content humanizes you.'},
+    ]},
+    {day:7,title:'Set Your Standard',pillar:'Standards',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Your best tight clips from the week compiled.',overlay:"Set your standard.\n\nThen don't fall below it.\n\nBlackline Co.",caption:'Week 1 down. Above the line. #blacklineco #abovetheline',how:'4–5 best clips from the week, 2–3 sec each. 3 text cards. Last card: BLACKLINE CO.',time:'No new filming needed. Edit: 12 min. Post: 5 min.',tip:"End-of-week posts create a sense of journey — people root for you."},
+    ]},
+  ]},
+  {week:2,theme:'Build the Identity',goal:'Start showing who Blackline Co. is. Mix tight training clips, lifestyle, and mindset. Keep it faceless.',days:[
+    {day:8,title:"What You're Building",pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–30 sec',what:"Black screen with text only, or faceless gym clips. Text reads: 'Building something. It's called Blackline Co. The standard you don't fall below.'",overlay:"Something's coming.\n\nBlackline Co.\n\nAbove the line — or you're not.",caption:'Building something real. #blacklineco',how:"Option 1 (faceless): Black background in CapCut, text only, 3 cards fading in. Option 2: gym clips with text overlay.",time:'Edit: 10 min. Post: 5 min.',tip:"A black screen with bold text can hit just as hard as a talking video."},
+    ]},
+    {day:9,title:'The People Who Get It',pillar:'Reality Check',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Tight gym clips from your library.',overlay:"Some people get it.\n\nThey train when no one's watching.\nThey hold their standard on hard days.\n\nThis is for them.",caption:'You know who you are. #blacklineco',how:"Clips from library. Stagger text every 3 sec.",time:'No filming needed. Edit: 12 min. Post: 5 min.',tip:'Content that says "this is for you" drives high shares.'},
+    ]},
+    {day:10,title:'Morning Standard',pillar:'Lifestyle',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Tight morning clips before work. Coffee, lacing shoes, keys, door closing.',overlay:'The standard starts\nbefore you leave the house.',caption:'How you do one thing is how you do everything. #blacklineco',how:'3–4 tight clips, straight cuts. Text fades in on 3rd clip.',time:'Film: 5 min. Edit: 10 min. Post: 5 min.',tip:'Natural light in the morning makes these look way better.'},
+    ]},
+    {day:11,title:"Most People Don't",pillar:'Reality Check',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Tight gym clips — hands on weights, chalk, gripping.',overlay:"Most people want to be in shape.\n\nMost people won't do what it takes.\n\nMost people aren't you.",caption:'The gap between wanting and doing is where everything lives. #blacklineco',how:'Three-part reveal, each line 4–5 sec apart.',time:'Film: 5 min. Edit: 12 min. Post: 5 min.',tip:'The three-part reveal keeps people watching to the end.'},
+    ]},
+    {day:12,title:'Your Environment Reflects Your Standard',pillar:'Lifestyle',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Tight home lifestyle clips. Clean desk, gym bag packed, shoes lined up, meal prepped.',overlay:'Your environment reflects\nyour standard.\n\nClean it up.',caption:'The details matter. #blacklineco #discipline',how:'2–3 tight clips, straight cuts. Text on last clip.',time:'Film: 5 min. Edit: 8 min. Post: 5 min.',tip:'This type of post gets saved a lot — saves are the most valuable metric.'},
+    ]},
+    {day:13,title:'Training — No Commentary',pillar:'Training',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:'Pure gym content. 4–5 tight clips — chalk, grip, weight moving, shoes. No face, no talking.',overlay:'No caption needed.',caption:'#blacklineco #training #abovetheline',how:"4–5 tight clips. ONE line at end: 'No caption needed.' Add dark cinematic music at 20% volume.",time:'Film: 10 min. Edit: 12 min. Post: 5 min.',tip:'Keep music at 20%. Training sound should still be audible underneath.'},
+    ]},
+    {day:14,title:'Week 2 Wrap',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:"Best tight clips from the week. Black screen end card: 'Two weeks in. Something's coming. Blackline Co.'",overlay:"Above the line.\n\nOr you're not.\n\nBlackline Co.",caption:'Week 2. Still here. #blacklineco #abovetheline',how:'Best clips from week → text card at end.',time:'No filming needed. Edit: 12 min. Post: 5 min.',tip:'Every week your content should be slightly better than the week before.'},
+    ]},
+  ]},
+  {week:3,theme:'Build Anticipation',goal:'Start teasing the brand harder. Product is getting close. Every post should make people feel something real is coming.',days:[
+    {day:15,title:'The Line — Brand Definition Post',pillar:'Brand',formats:[
+      {type:'Post',platform:'Instagram Feed',duration:'Static image',what:"First feed post. Black background, 'ABOVE THE LINE — OR YOU'RE NOT' centered in white. Minimal. Striking.",overlay:"ABOVE THE LINE\n— OR YOU'RE NOT",caption:"There is a standard. You either hold it or you don't. Blackline Co. coming soon. #blacklineco",how:"Canva: 1080x1080, background #0f0f0f, white text centered. Export PNG.",time:'Design: 10 min. Post: 5 min.',tip:'First static feed post anchors your aesthetic.'},
+      {type:'Reel',platform:'TikTok',duration:'10 sec',what:'Black screen, bold text only.',overlay:"ABOVE THE LINE\n— OR YOU'RE NOT\n\nBlackline Co. — coming soon.",caption:'Something is coming. #blacklineco',how:'Black background in CapCut, text only, export.',time:'Edit: 5 min. Post: 3 min.',tip:''},
+    ]},
+    {day:16,title:"The Standard Nobody Talks About",pillar:'Reality Check',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:'Tight gym clips — early morning feel if possible.',overlay:"Nobody talks about the standard\nyou set at 6am.\n\nOr the one you break\nwhen no one's watching.\n\nThat's the one that matters.",caption:'The private standard is the real one. #blacklineco',how:'Five-part text reveal every 4 sec.',time:'Film: 5 min. Edit: 15 min. Post: 5 min.',tip:'Long text overlays increase watch time significantly.'},
+    ]},
+    {day:17,title:'What You Actually Look Like',pillar:'Lifestyle',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:'Real evening — tight shots. Keys in car, gym bag on seat, hands on steering wheel, shoes walking in.',overlay:'Work. Train. Recover. Repeat.\n\nNot glamorous.\n\nJust the standard.',caption:"The brand isn't the highlight reel. #blacklineco",how:'Four tight clips, straight cuts. Text on last clip.',time:'Film: 10 min. Edit: 12 min. Post: 5 min.',tip:'Day-in-the-life is the most saved format in the lifestyle niche.'},
+    ]},
+    {day:18,title:'Hard Days Are the Point',pillar:'Reality Check',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:"Tired day tight shots. Shoes dragging, hands gripping slowly.",overlay:"Hard days are the point.\n\nAnyone can show up when\nthey feel like it.",caption:'The line holds even on hard days. #blacklineco',how:'3 tight clips showing effort. Text in two parts.',time:'Film: 5 min. Edit: 10 min. Post: 5 min.',tip:"If you're tired, that IS the content. Film it."},
+    ]},
+    {day:19,title:'Product Tease — First Look',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:"Film your screen showing the Printful mockup. Glimpse only — 2–3 seconds, slightly blurred or at angle.",overlay:"Something's coming.\n\nBlackline Co.\n\nDrop 01.",caption:'Drop 01 is coming. #blacklineco #comingsoon #drop01',how:'Screen glimpse 2–3 sec, cut away. Text at end.',time:'Film: 3 min. Edit: 10 min. Post: 5 min.',tip:'Mystery outperforms full reveals for first drop.'},
+      {type:'Story',platform:'Instagram',duration:'Countdown',what:"Countdown sticker to your drop date. 'Drop 01 — set a reminder.'",overlay:'Drop 01.',caption:'',how:'Instagram Story → Countdown sticker → Set date.',time:'3 min.',tip:'People who tap the countdown are your buyers.'},
+    ]},
+    {day:20,title:'Training — This Is What It Looks Like',pillar:'Training',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'25–30 sec',what:'Full training session, all tight shots. Chalk hands, bar loaded, grip close-up, shoes on platform.',overlay:"This is what it looks like.\n\nNot every day is a PR.\n\nEvery day is the standard.",caption:'The work speaks. #blacklineco #training',how:"4–5 tight clips. Dark workout music at 25%. Text on final clip.",time:'Film: 15 min. Edit: 15 min. Post: 5 min.',tip:'Consistent style builds brand recognition.'},
+    ]},
+    {day:21,title:'Week 3 — Drop Is Coming',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:"Best tight clips of week + black end card: 'Three weeks. Drop 01 is coming. Blackline Co.'",overlay:"Three weeks in.\n\nDrop 01 is coming.\n\nBlackline Co.",caption:'The drop is coming. #blacklineco #drop01',how:'Best clips → text end card.',time:'No filming. Edit: 12 min. Post: 5 min.',tip:'By week 3 your content is noticeably better than week 1.'},
+    ]},
+  ]},
+  {week:4,theme:'Launch Week',goal:'Drop 01 launches. Every post builds toward the drop. Highest energy week.',days:[
+    {day:22,title:'Drop 01 — Full Reveal',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–30 sec',what:'Full product reveal. Hold the tee up to camera — front, back, hoodie front, back.',overlay:"Drop 01.\n\nBlackline Co.\n\nAbove the Line — or You're Not.\n\ntheblacklineco.com",caption:"Drop 01 is live. The standard, in something you can wear. Link in bio. #blacklineco #drop01",how:"Film each product 4–6 sec. Best music. Text reveals at end with URL.",time:'Film: 10 min. Edit: 20 min. Post: 5 min.',tip:'Post at 6–8 PM. Most important post to date.'},
+      {type:'Story',platform:'Instagram',duration:'5 slides',what:"Slide 1: 'Drop 01 is LIVE.' Slides 2–4: product photos. Slide 5: 'Link in bio. Limited run.'",overlay:'',caption:'',how:"Add Link sticker (theblacklineco.com) to every slide. Pin as Story Highlight 'DROP 01'.",time:'10 min.',tip:"Highlight means anyone visiting your profile can still see it."},
+    ]},
+    {day:23,title:'Why I Built This',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'30–45 sec',what:"Optional talking video or faceless black screen text: 'I built Blackline Co. because I wanted something for people who actually live this.'",overlay:'Why I built Blackline Co.',caption:'The brand has a reason. This is it. Link in bio. #blacklineco',how:'Face option: film straight-on, raw, one take. Faceless: black screen, text cards, cinematic music.',time:'Film/edit: 15 min. Post: 5 min.',tip:'Brand story content drives the highest DM volume.'},
+    ]},
+    {day:24,title:'Wear It — First Lifestyle Shot',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Wear your sample. Close-up of logo on chest, hands pulling hoodie on, shoes and tee together.',overlay:"The standard you wear.\n\nDrop 01 — theblacklineco.com",caption:'This is what it feels like. Drop 01 link in bio. #blacklineco #drop01',how:'4 tight product-in-use clips. Text + URL on last clip.',time:'Film: 8 min. Edit: 10 min. Post: 5 min.',tip:'Product worn naturally converts way better than catalog shots.'},
+    ]},
+    {day:25,title:'The Standard You Wear',pillar:'Brand',formats:[
+      {type:'Post',platform:'Instagram Feed',duration:'Static image',what:'Clean product photo — tee laid flat on dark surface. Tight overhead shot.',overlay:'',caption:"Above the Line — or You're Not. Drop 01 available now — link in bio. #blacklineco",how:'Tee flat on dark surface. Natural window light. Shoot directly overhead.',time:'Photo: 10 min. Post: 5 min.',tip:'Feed posts are what new visitors see on your profile.'},
+    ]},
+    {day:26,title:'Training — In the Brand',pillar:'Training',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'20–25 sec',what:'Train in your Blackline tee. Close-up of logo while hands grip bar, tee sleeve while lifting.',overlay:"Train in it.\n\nBlackline Co. — Drop 01 live.",caption:'The standard in action. Drop 01 link in bio. #blacklineco #training',how:'4 tight clips showing product naturally in use. Text at end only.',time:'Film: 15 min. Edit: 15 min. Post: 5 min.',tip:'Product-in-use is your best sales content.'},
+    ]},
+    {day:27,title:'Last Chance — Drop 01',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'15–20 sec',what:'Product close-ups — fabric texture, logo detail, back text.',overlay:"Drop 01.\n\nLimited run.\n\nStill available — for now.\n\ntheblacklineco.com",caption:'Last few days. Link in bio. #blacklineco #drop01',how:'Macro close-up clips, slow to 0.85x. Text reveals at end.',time:'Film: 5 min. Edit: 12 min. Post: 5 min.',tip:"Only say 'limited run' if it's true."},
+    ]},
+    {day:28,title:'Month 1 Done — Above the Line',pillar:'Brand',formats:[
+      {type:'Reel',platform:'Instagram + TikTok',duration:'40–60 sec',what:"Best tight clips from the month + text cards: '30 days in. We launched. This is just the beginning.'",overlay:"30 days.\n\nAbove the line.\n\nBlackline Co. — this is just the start.",caption:'Month 1 done. The brand is real. Drop 01 still live. #blacklineco #month1 #abovetheline',how:'5 best clips + end card. Best music. Spend 25 min.',time:'Film: 10 min. Edit: 25 min. Post: 5 min.',tip:"Journey content is the most viral format. Be honest about your numbers."},
+    ]},
+  ]},
+];
+
+let cW=0,cD=0;
+function pillarColor(p){return{Standards:'#b8922a','Reality Check':'#cc5555',Lifestyle:'#4477aa',Training:'#2a8a2a',Brand:'#8844aa'}[p]||'#888';}
+function pillarBg(p){return{Standards:'#fff8ee','Reality Check':'#fff0f0',Lifestyle:'#f0f4ff',Training:'#f0fff0',Brand:'#f8f0ff'}[p]||'#f5f5f3';}
+
+function buildWeekNav(){
+  const el=document.getElementById('weekNav');el.innerHTML='';
+  WEEKS.forEach((w,wi)=>{
+    const b=document.createElement('button');b.className='week-btn'+(wi===cW?' active':'');
+    b.textContent='Week '+w.week+' — '+w.theme;
+    b.onclick=()=>{cW=wi;cD=0;buildWeekNav();buildDayNav();buildDay();};
+    el.appendChild(b);
+  });
+}
+function buildDayNav(){
+  const el=document.getElementById('dayNav');el.innerHTML='';
+  WEEKS[cW].days.forEach((d,di)=>{
+    const b=document.createElement('button');b.className='day-btn'+(di===cD?' active':'');
+    b.textContent='Day '+d.day;
+    b.onclick=()=>{cD=di;buildDayNav();buildDay();};
+    el.appendChild(b);
+  });
+}
+function buildDay(){
+  const dc=document.getElementById('dayContent');dc.innerHTML='';
+  const week=WEEKS[cW],day=week.days[cD];
+  const wi=document.createElement('div');
+  wi.innerHTML=`<div style="font-size:11px;color:#888;margin-bottom:8px">${week.theme} — ${week.goal}</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px">
+      <span style="width:8px;height:8px;border-radius:50%;background:${pillarColor(day.pillar)};display:inline-block"></span>
+      <span style="font-size:11px;color:${pillarColor(day.pillar)};font-weight:600;text-transform:uppercase;letter-spacing:.08em">${day.pillar}</span>
+      <span style="font-size:13px;font-weight:700;color:#1a1a1a;margin-left:4px">— ${day.title}</span>
+    </div>`;
+  dc.appendChild(wi);
+  const pt=document.createElement('div');pt.className='pt';
+  pt.innerHTML=`<div class="pt-hd">When to Post</div>
+    <div class="pt-grid">
+      <div class="pt-item"><div class="pt-pl">TikTok</div><div class="pt-tm">6:00–7:00 PM</div><div class="pt-nt">Post here first — always</div></div>
+      <div class="pt-item"><div class="pt-pl">Instagram Reels</div><div class="pt-tm">6:00–8:00 PM</div><div class="pt-nt">Within 30 min of TikTok</div></div>
+      <div class="pt-item"><div class="pt-pl">Stories</div><div class="pt-tm">8:00–9:00 PM</div><div class="pt-nt">After Reel is live</div></div>
+    </div>
+    <div class="pt-rule"><span style="color:var(--gold);font-weight:600">Weekend:</span> Post 9–11 AM. &nbsp;<span style="color:#cc4444;font-weight:600">Never post</span> 12–3 PM.</div>`;
+  dc.appendChild(pt);
+  day.formats.forEach(f=>{
+    const fc=document.createElement('div');fc.className='fmt';
+    const bc=f.type==='Reel'?'b-reel':f.type==='Story'?'b-story':'b-post';
+    let h=`<div class="fmt-hd"><span class="badge ${bc}">${f.type}</span><span class="fmt-plat">${f.platform}</span><span class="fmt-dur">${f.duration}</span></div>`;
+    h+=`<div class="fmt-sec"><div class="fmt-lbl">What to Film</div><div class="fmt-val">${f.what}</div></div>`;
+    if(f.overlay)h+=`<div class="fmt-sec"><div class="fmt-lbl">Text Overlay</div><div class="overlay">${f.overlay}</div></div>`;
+    if(f.caption)h+=`<div class="fmt-sec"><div class="fmt-lbl">Caption</div><div class="fmt-val" style="font-style:italic;color:#555">${f.caption}</div></div>`;
+    h+=`<div class="fmt-sec"><div class="fmt-lbl">How to Edit (CapCut)</div><div class="fmt-val">${f.how}</div></div>`;
+    h+=`<div class="fmt-sec" style="margin-bottom:${f.tip?'10px':'0'}"><div class="fmt-lbl">Time</div><div class="fmt-val">${f.time}</div></div>`;
+    if(f.tip)h+=`<div class="tip">${f.tip}</div>`;
+    fc.innerHTML=h;dc.appendChild(fc);
+  });
+  const nav=document.createElement('div');nav.className='nav-btns';
+  nav.innerHTML=`<button class="btn-prev" onclick="prevDay()">← Previous</button><button class="btn-next" onclick="nextDay()">Next Day →</button>`;
+  dc.appendChild(nav);
+}
+function prevDay(){if(cD>0)cD--;else if(cW>0){cW--;cD=WEEKS[cW].days.length-1;}buildWeekNav();buildDayNav();buildDay();document.getElementById('main').scrollTop=0;}
+function nextDay(){if(cD<WEEKS[cW].days.length-1)cD++;else if(cW<WEEKS.length-1){cW++;cD=0;}buildWeekNav();buildDayNav();buildDay();document.getElementById('main').scrollTop=0;}
+function showView(id,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.sb-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('v-'+id).classList.add('active');
+  btn.classList.add('active');
+  document.getElementById('main').scrollTop=0;
+}
+buildWeekNav();buildDayNav();buildDay();
+</script>
+</body>
+</html>
