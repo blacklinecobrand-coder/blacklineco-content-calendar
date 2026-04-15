@@ -7,13 +7,12 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap');
 :root{
-  --gold:#c8a96e;--gold-dim:#9a7d4e;--text:#e8e4de;--muted:#888880;--faint:#3a3a38;
-  --bg:#0a0a0a;--sb:#0f0f0f;--card:#141414;--block:#181818;--border:#222220;
-  --red:#cc6666;--blue:#6688cc;--green:#66aa88;--purple:#aa88cc;
+  --gold:#b8922a;--gold-dim:#9a7d4e;--text:#1a1a1a;--muted:#555552;--faint:#999994;
+  --bg:#f8f8f6;--sb:#ffffff;--card:#ffffff;--block:#f4f4f2;--border:#e0e0dc;
+  --red:#cc4444;--blue:#3366aa;--green:#336644;--purple:#664488;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
- 
 /* SIDEBAR */
 #sb{width:210px;min-width:210px;background:var(--sb);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0}
 .sb-logo{padding:20px 18px 16px;border-bottom:1px solid var(--border)}
@@ -21,33 +20,33 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
 .sb-logo-s{font-size:9px;color:var(--gold);letter-spacing:.12em;margin-top:2px;text-transform:uppercase}
 .sb-sec{padding:14px 18px 4px;font-size:9px;color:var(--faint);text-transform:uppercase;letter-spacing:.12em;font-weight:600}
 .sb-btn{display:block;width:100%;text-align:left;background:transparent;border:none;border-left:2px solid transparent;padding:9px 18px;font-size:11px;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;letter-spacing:.02em}
-.sb-btn:hover{color:var(--text);background:#111}
-.sb-btn.active{background:#161616;border-left-color:var(--gold);color:var(--text);font-weight:500}
- 
+.sb-btn:hover{color:var(--text);background:#f0f0ee}
+.sb-btn.active{background:#f8f4ec;border-left-color:var(--gold);color:var(--text);font-weight:500}
+
 /* MAIN */
-#main{flex:1;overflow-y:auto;padding:28px 32px 60px}
+#main{flex:1;overflow-y:scroll;-webkit-overflow-scrolling:touch;padding:28px 32px 80px}
 .view{display:none}.view.active{display:block}
- 
+
 /* SECTION HEADER */
 .sh{border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:24px}
 .sh-lbl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:6px}
 .sh-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.06em;color:var(--text);margin-bottom:6px}
 .sh-sub{font-size:12px;color:var(--muted);line-height:1.7}
- 
+
 /* WEEK NAV */
 .week-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .week-btn{background:transparent;border:1px solid var(--border);color:var(--faint);font-size:10px;padding:5px 12px;border-radius:3px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.04em;transition:all .15s}
 .week-btn:hover{border-color:var(--muted);color:var(--muted)}
-.week-btn.active{border-color:var(--gold);color:var(--gold);background:#1a1608}
- 
+.week-btn.active{border-color:var(--gold);color:var(--gold);background:#fdf8ee}
+
 /* DAY NAV */
 .day-nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:22px}
 .day-btn{background:var(--block);border:1px solid var(--border);color:var(--muted);font-size:10px;padding:5px 10px;border-radius:3px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
 .day-btn:hover{border-color:var(--muted)}
 .day-btn.active{background:var(--gold);border-color:var(--gold);color:#0a0a0a;font-weight:600}
-.day-btn.travel{border-color:#446688;color:#6688aa}
-.day-btn.travel.active{background:#446688;border-color:#446688;color:#fff}
- 
+.day-btn.travel{border-color:#3366aa;color:#3366aa}
+.day-btn.travel.active{background:#3366aa;border-color:#3366aa;color:#fff}
+
 /* POST TIME CARD */
 .pt{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:18px}
 .pt-hd{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--faint);font-weight:600;margin-bottom:12px}
@@ -57,51 +56,51 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
 .pt-tm{font-size:15px;font-weight:600;color:var(--text);margin-bottom:3px;font-variant-numeric:tabular-nums}
 .pt-nt{font-size:10px;color:var(--muted);line-height:1.5}
 .pt-rule{font-size:11px;color:var(--muted);line-height:1.7;border-top:1px solid var(--border);padding-top:10px}
- 
+
 /* FORMAT CARD */
 .fmt{background:var(--block);border:1px solid var(--border);border-radius:6px;padding:18px 20px;margin-bottom:14px}
 .fmt-hd{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
 .badge{font-size:9px;font-weight:600;padding:3px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.08em}
-.b-reel{background:#0f0f2a;color:#8899ff;border:1px solid #1a1a44}
-.b-story{background:#0a1a0f;color:#66bb88;border:1px solid #143320}
-.b-post{background:#1a0f0f;color:#cc8888;border:1px solid #331414}
+.b-reel{background:#eeeeff;color:#3344cc;border:1px solid #c0c8ee}
+.b-story{background:#eefff4;color:#226644;border:1px solid #b0ddc4}
+.b-post{background:#fff0ee;color:#aa3322;border:1px solid #eec8c0}
 .fmt-plat{font-size:11px;color:var(--muted)}
 .fmt-dur{font-size:10px;color:var(--faint);margin-left:auto;font-variant-numeric:tabular-nums}
- 
+
 /* TIMING SECTION - highlighted */
-.timing-block{background:#141208;border:1px solid #2a2410;border-left:3px solid var(--gold);border-radius:4px;padding:12px 14px;margin-bottom:14px}
+.timing-block{background:#fdf8ee;border:1px solid #e8d8b0;border-left:3px solid var(--gold);border-radius:4px;padding:12px 14px;margin-bottom:14px}
 .timing-title{font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:600;margin-bottom:10px}
-.timing-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #1e1c10;gap:10px}
+.timing-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #ecdcaa;gap:10px}
 .timing-row:last-child{border-bottom:none}
-.tl{font-size:11px;color:var(--gold-dim)}
+.tl{font-size:11px;color:#9a7d4e}
 .tv{font-size:11px;color:var(--text);text-align:right;font-weight:500}
- 
+
 .fmt-sec{margin-bottom:12px}
 .fmt-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600;margin-bottom:5px}
 .fmt-val{font-size:12px;color:var(--muted);line-height:1.75}
- 
-.overlay{background:#0f0f0a;border:1px solid #252510;border-radius:4px;padding:10px 14px;font-size:13px;color:var(--gold);line-height:1.9;font-style:italic;white-space:pre-line;font-weight:300}
-.tip{background:#0f120f;border:1px solid #1a2a1a;border-left:3px solid #66aa88;border-radius:4px;padding:10px 14px;font-size:11px;color:#88aa88;line-height:1.65}
-.music-block{background:#0f0a14;border:1px solid #1e1428;border-left:3px solid #8866cc;border-radius:4px;padding:10px 14px;margin-bottom:12px}
-.music-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#aa88cc;font-weight:600;margin-bottom:6px}
-.music-val{font-size:12px;color:#cc99ee;line-height:1.6}
- 
-.hashtag-block{background:#0a0f14;border:1px solid #141e28;border-left:3px solid #4488cc;border-radius:4px;padding:10px 14px;margin-bottom:12px}
-.hashtag-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#6688aa;font-weight:600;margin-bottom:6px}
-.hashtag-val{font-size:11px;color:#6699bb;line-height:1.8;word-break:break-word}
- 
-.travel-badge{background:#0a1420;border:1px solid #1a3050;color:#6699cc;font-size:9px;font-weight:600;padding:3px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;display:inline-block;margin-bottom:12px}
- 
+
+.overlay{background:#f8f4ec;border:1px solid #ddd0aa;border-radius:4px;padding:10px 14px;font-size:13px;color:#7a6030;line-height:1.9;font-style:italic;white-space:pre-line;font-weight:400}
+.tip{background:#f0f8f2;border:1px solid #c0ddc8;border-left:3px solid #448866;border-radius:4px;padding:10px 14px;font-size:11px;color:#336644;line-height:1.65}
+.music-block{background:#f4f0f8;border:1px solid #d4c8e8;border-left:3px solid #7755aa;border-radius:4px;padding:10px 14px;margin-bottom:12px}
+.music-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#7755aa;font-weight:600;margin-bottom:6px}
+.music-val{font-size:12px;color:#553388;line-height:1.6}
+
+.hashtag-block{background:#f0f4f8;border:1px solid #c4d4e4;border-left:3px solid #3366aa;border-radius:4px;padding:10px 14px;margin-bottom:12px}
+.hashtag-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:#3366aa;font-weight:600;margin-bottom:6px}
+.hashtag-val{font-size:11px;color:#2255aa;line-height:1.8;word-break:break-word}
+
+.travel-badge{background:#eef4fc;border:1px solid #b0ccee;color:#3366aa;font-size:9px;font-weight:600;padding:3px 10px;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;display:inline-block;margin-bottom:12px}
+
 /* NAV BTNS */
 .nav-btns{display:flex;justify-content:space-between;margin-top:24px;margin-bottom:20px}
 .btn-prev{background:var(--block);border:1px solid var(--border);color:var(--muted);font-size:11px;padding:9px 18px;border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
 .btn-prev:hover{border-color:var(--muted);color:var(--text)}
 .btn-next{background:var(--gold);border:none;color:#0a0a0a;font-size:11px;font-weight:600;padding:9px 18px;border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:.04em;transition:all .15s}
 .btn-next:hover{background:#dbb97e}
- 
+
 /* REFERENCE VIEWS */
 .blk{background:var(--block);border:1px solid var(--border);border-radius:6px;padding:16px 20px;margin-bottom:14px}
-.blk.acc{border-left:3px solid var(--gold)}.blk.wrn{background:#141208;border:1px solid #2a2410;border-left:3px solid #886620}
+.blk.acc{border-left:3px solid var(--gold)}.blk.wrn{background:#fffcf0;border:1px solid #e8d890;border-left:3px solid #aa8820}
 .blk-t{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);margin-bottom:12px}
 .blk p{font-size:12px;color:var(--muted);line-height:1.75;margin-bottom:8px}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);gap:10px}
@@ -128,9 +127,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
   <button class="sb-btn" onclick="showView('hashtags',this)">Hashtag Bank</button>
   <button class="sb-btn" onclick="showView('music',this)">Music Guide</button>
 </div>
- 
+
 <div id="main">
- 
+
 <!-- CALENDAR VIEW -->
 <div class="view active" id="v-cal">
   <div class="sh">
@@ -142,7 +141,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
   <div class="day-nav" id="dayNav"></div>
   <div id="dayContent"></div>
 </div>
- 
+
 <!-- DAILY SYSTEM -->
 <div class="view" id="v-daily">
   <div class="sh"><div class="sh-lbl">Reference</div><div class="sh-title">Daily System</div><div class="sh-sub">Do this every single day. Total time: 30–45 minutes.</div></div>
@@ -157,7 +156,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
   </div>
   <div class="blk wrn"><p style="font-size:14px;font-weight:500;color:var(--text);font-style:italic">"You don't need it to be perfect. You need it to be posted. Every single day."</p></div>
 </div>
- 
+
 <!-- CAPCUT GUIDE -->
 <div class="view" id="v-edit">
   <div class="sh"><div class="sh-lbl">Reference</div><div class="sh-title">CapCut Master Guide</div><div class="sh-sub">iPhone. Follow these steps every time until it's automatic.</div></div>
@@ -180,7 +179,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
     <div class="row"><span class="rl">Month 2+</span><span class="rv">8–10 min is your standard</span></div>
   </div>
 </div>
- 
+
 <!-- POST TIMES -->
 <div class="view" id="v-times">
   <div class="sh"><div class="sh-lbl">Reference</div><div class="sh-title">Post Times</div><div class="sh-sub">When to post for maximum reach on both platforms.</div></div>
@@ -193,7 +192,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
   </div>
   <div class="blk"><div class="blk-t">Why TikTok First</div><p>TikTok pushes content to strangers regardless of follower count. Always seed TikTok first, then carry momentum to Instagram within 30 minutes.</p></div>
 </div>
- 
+
 <!-- HASHTAG BANK -->
 <div class="view" id="v-hashtags">
   <div class="sh"><div class="sh-lbl">Reference</div><div class="sh-title">Hashtag Bank</div><div class="sh-sub">Use 8–12 hashtags per post. Mix brand, niche, and broad. Never use all of them.</div></div>
@@ -204,7 +203,7 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
   <div class="blk"><div class="blk-t">Brand / Apparel</div><p style="font-size:12px;color:#6699bb">#drop01 #comingsoon #premiumapparel #trainingapparel #fitnessapparel #gymwear #performancewear</p></div>
   <div class="blk"><div class="blk-t">Travel (use when traveling)</div><p style="font-size:12px;color:#6699bb">#hotelgym #trainanywhere #travelandtrain #ontheroad #worktravel #businesstravel #spokane #monterey #lasvegas #chicago</p></div>
 </div>
- 
+
 <!-- MUSIC GUIDE -->
 <div class="view" id="v-music">
   <div class="sh"><div class="sh-lbl">Reference</div><div class="sh-title">Music Guide</div><div class="sh-sub">CapCut search terms and volume levels by content type.</div></div>
@@ -228,9 +227,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);displ
     <p>Discipline/quiet lifestyle content often hits harder with zero music. Ambient sound — coffee pouring, shoes, gym noise — fits the "discipline is quiet" message. Trust the silence.</p>
   </div>
 </div>
- 
+
 </div><!-- end main -->
- 
+
 <script>
 const WEEKS=[
   {week:1,theme:'Establish the Standard',goal:'Build the habit. Film tight. Post every day — reps matter more than perfection.',days:[
@@ -626,10 +625,10 @@ const WEEKS=[
     ]},
   ]},
 ];
- 
+
 let cW=0,cD=0;
 function pillarColor(p){return{Standards:'#c8a96e','Reality Check':'#cc7777',Lifestyle:'#7799cc',Training:'#77bb88',Brand:'#aa77cc'}[p]||'#888';}
- 
+
 function buildWeekNav(){
   const el=document.getElementById('weekNav');el.innerHTML='';
   WEEKS.forEach((w,wi)=>{
@@ -640,7 +639,7 @@ function buildWeekNav(){
     el.appendChild(b);
   });
 }
- 
+
 function buildDayNav(){
   const el=document.getElementById('dayNav');el.innerHTML='';
   WEEKS[cW].days.forEach((d,di)=>{
@@ -652,11 +651,11 @@ function buildDayNav(){
     el.appendChild(b);
   });
 }
- 
+
 function buildDay(){
   const dc=document.getElementById('dayContent');dc.innerHTML='';
   const week=WEEKS[cW],day=week.days[cD];
- 
+
   // Week context
   const wi=document.createElement('div');
   wi.innerHTML=`<div style="font-size:10px;color:#444;margin-bottom:6px;letter-spacing:.06em">${week.theme} — ${week.goal}</div>
@@ -671,7 +670,7 @@ function buildDay(){
       ${day.travel?'<span class="travel-badge">🔵 Travel Day</span>':''}
     </div>`;
   dc.appendChild(wi);
- 
+
   // Post time card
   const pt=document.createElement('div');pt.className='pt';
   const postTime=day.weekend?'9:00–11:00 AM':'6:00–8:00 PM';
@@ -684,13 +683,13 @@ function buildDay(){
     </div>
     <div class="pt-rule"><span style="color:var(--gold);font-weight:600">${postNote}</span> &nbsp;·&nbsp; Never post 12–3 PM.</div>`;
   dc.appendChild(pt);
- 
+
   // Format cards
   day.formats.forEach(f=>{
     const fc=document.createElement('div');fc.className='fmt';
     const bc=f.type==='Reel'?'b-reel':f.type==='Story'?'b-story':'b-post';
     let h=`<div class="fmt-hd"><span class="badge ${bc}">${f.type}</span><span class="fmt-plat">${f.platform}</span><span class="fmt-dur">${f.duration}</span></div>`;
- 
+
     // Timing block
     if(f.timing){
       h+=`<div class="timing-block"><div class="timing-title">⏱ Timing &amp; Length</div>
@@ -700,25 +699,25 @@ function buildDay(){
         <div class="timing-row"><span class="tl">Music</span><span class="tv">${f.timing.music}</span></div>
       </div>`;
     }
- 
+
     h+=`<div class="fmt-sec"><div class="fmt-lbl">What to Film</div><div class="fmt-val">${f.what}</div></div>`;
     if(f.overlay)h+=`<div class="fmt-sec"><div class="fmt-lbl">Text Overlay</div><div class="overlay">${f.overlay}</div></div>`;
     if(f.caption)h+=`<div class="fmt-sec"><div class="fmt-lbl">Caption</div><div class="fmt-val" style="font-style:italic;color:#aaa">${f.caption}</div></div>`;
- 
+
     if(f.music&&f.music!=='N/A')h+=`<div class="music-block"><div class="music-lbl">🎵 Music</div><div class="music-val">${f.music}</div></div>`;
     if(f.hashtags)h+=`<div class="hashtag-block"><div class="hashtag-lbl"># Hashtags</div><div class="hashtag-val">${f.hashtags}</div></div>`;
- 
+
     h+=`<div class="fmt-sec"><div class="fmt-lbl">How to Edit (CapCut)</div><div class="fmt-val">${f.how}</div></div>`;
     h+=`<div class="fmt-sec" style="margin-bottom:${f.tip?'12px':'0'}"><div class="fmt-lbl">Time</div><div class="fmt-val">${f.time}</div></div>`;
     if(f.tip)h+=`<div class="tip">💡 ${f.tip}</div>`;
     fc.innerHTML=h;dc.appendChild(fc);
   });
- 
+
   const nav=document.createElement('div');nav.className='nav-btns';
   nav.innerHTML=`<button class="btn-prev" onclick="prevDay()">← Previous Day</button><button class="btn-next" onclick="nextDay()">Next Day →</button>`;
   dc.appendChild(nav);
 }
- 
+
 function prevDay(){
   if(cD>0)cD--;
   else if(cW>0){cW--;cD=WEEKS[cW].days.length-1;}
